@@ -1,0 +1,30 @@
+{
+  "name": "adf_retail_demand_lakehouse_elt",
+  "properties": {
+    "description": "Azure Data Factory pipeline: Copy POS CSV from ADLS Gen2 to Bronze, trigger Great Expectations + dbt/Snowflake Gold transformation, and invoke Azure ML / FastAPI scoring.",
+    "activities": [
+      {
+        "name": "Ingest_POS_Sales_To_Bronze",
+        "type": "Copy",
+        "typeProperties": {
+          "source": { "type": "DelimitedTextSource" },
+          "sink": { "type": "ParquetSink" }
+        }
+      },
+      {
+        "name": "Run_Great_Expectations_And_dbt_Gold",
+        "type": "DatabricksNotebook",
+        "dependsOn": [{ "activity": "Ingest_POS_Sales_To_Bronze", "dependencyConditions": ["Succeeded"] }]
+      },
+      {
+        "name": "Trigger_Prophet_XGBoost_Forecast_API",
+        "type": "WebActivity",
+        "dependsOn": [{ "activity": "Run_Great_Expectations_And_dbt_Gold", "dependencyConditions": ["Succeeded"] }],
+        "typeProperties": {
+          "method": "POST",
+          "url": "https://retail-demand-forecast-api.onrender.com/forecast"
+        }
+      }
+    ]
+  }
+}

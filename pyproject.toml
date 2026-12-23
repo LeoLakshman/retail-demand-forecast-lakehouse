@@ -1,0 +1,9 @@
+[project]
+name = "retail-demand-forecast-lakehouse"
+version = "1.0.0"
+description = "AI-Driven Retail Demand Forecasting & Lakehouse Pipeline (Prophet, XGBoost, DuckDB/dbt, Great Expectations, FastAPI, Streamlit BI)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,0 +1,16 @@
+retail_demand_lakehouse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../data/warehouse/retail_lakehouse.duckdb"
+      threads: 4
+    snowflake_prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'demo_account') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', 'dbt_service') }}"
+      role: "TRANSFORMER"
+      database: "RETAIL_ANALYTICS"
+      warehouse: "COMPUTE_WH"
+      schema: "GOLD"
+      threads: 4
